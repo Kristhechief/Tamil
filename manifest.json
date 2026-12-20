@@ -1,5 +1,6 @@
 {
-    "name": "Template Repo",
-    "version": "1.0.0",
-    "scrapers": []
+  "name": "Tamil Stream Providers",
+  "version": "1.0.0",
+  "description": "Independent Nuvio providers focused on Tamil and South Indian language content.",
+  "scrapers": []
 }
