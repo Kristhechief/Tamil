@@ -1,13 +1,22 @@
 {
   "id": "public-api-test",
   "name": "Public API Connectivity Test",
-  "description": "Tests direct HTTPS and JSON connectivity from the Nuvio plugin runtime. Does not provide playable streams.",
-  "version": "1.0.0",
-  "author": "Nuvio Provider Test",
-  "supportedTypes": ["movie", "tv"],
+  "description": "Diagnostic provider that verifies HTTPS/JSON access and returns a public sample clip only when the test succeeds.",
+  "version": "1.0.1",
+  "author": "Tamil Stream Providers",
+  "supportedTypes": [
+    "movie",
+    "tv"
+  ],
+  "filename": "providers/public-api-test.js",
   "enabled": true,
-  "contentLanguage": ["en"],
-  "formats": [],
+  "contentLanguage": [
+    "ta",
+    "en"
+  ],
+  "formats": [
+    "mp4"
+  ],
   "limited": true,
-  "supportsExternalPlayer": false
+  "supportsExternalPlayer": true
 }
