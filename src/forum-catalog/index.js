@@ -2,37 +2,34 @@
  * Generic forum-catalog provider scaffold for Nuvio.
  *
  * This provider intentionally contains no target-site selectors, download-link
- * scraping, embed extraction, or playback resolver. Connect it only to a
- * source whose catalogue and playback material you are authorised to use.
+ * scraping, embed extraction, or playback resolver.
  */
 import { searchCatalog } from './site-adapter.js';
-import { matchMediaEntry } from '../_utils/core.js';
+import { scoreMediaMatch, episodeMatches } from '../_utils/core.js';
 
 async function getStreams(tmdbId, mediaType, season, episode) {
     try {
         if (!tmdbId || !['movie', 'tv'].includes(mediaType)) return [];
 
-        const entries = await searchCatalog({
+        const request = {
             tmdbId: String(tmdbId),
             mediaType,
             season: mediaType === 'tv' ? Number(season) : null,
             episode: mediaType === 'tv' ? Number(episode) : null
+        };
+
+        const entries = await searchCatalog(request);
+
+        // Keep catalogue matching separate from playback. Nuvio's stream
+        // result requires a playable URL; this scaffold does not create one.
+        const matches = (entries || []).filter(entry => {
+            if (entry.mediaType && entry.mediaType !== mediaType) return false;
+            if (mediaType === 'tv' && !episodeMatches(request, entry)) return false;
+            return scoreMediaMatch(request, entry).matched;
         });
 
-        // Metadata matching only. This scaffold does not turn catalogue
-        // entries into playback URLs.
-        const matches = (entries || []).filter(entry =>
-            matchMediaEntry(entry, { tmdbId, mediaType, season, episode })
-        );
-
-        // Playback integration is deliberately not implemented here.
-        return matches.map(entry => ({
-            name: 'Forum Catalog',
-            title: entry.title || 'Catalogue match',
-            url: '',
-            quality: entry.quality || undefined,
-            description: entry.description || undefined
-        })).filter(stream => stream.url);
+        console.log('[Forum Catalog] Catalogue matches:', matches.length);
+        return [];
     } catch (error) {
         console.log('[Forum Catalog] Provider error:', error && error.message ? error.message : error);
         return [];
