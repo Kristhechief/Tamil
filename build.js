@@ -182,6 +182,7 @@ function buildScraperEntry(providerName, providerDir, outputDir, builtFileName) 
                 : ['movie', 'tv'],
         filename: relativeFilename,
         enabled: localScraper.enabled !== undefined ? localScraper.enabled : (merged.enabled !== undefined ? merged.enabled : true),
+        ...(localScraper.hasSettings !== undefined ? { hasSettings: localScraper.hasSettings } : {}),
         logo: localScraper.logo !== undefined ? localScraper.logo : (merged.logo !== undefined ? merged.logo : ''),
         contentLanguage: Array.isArray(localScraper.contentLanguage)
             ? localScraper.contentLanguage
