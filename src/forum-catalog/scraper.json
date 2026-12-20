@@ -1,0 +1,13 @@
+{
+  "id": "forum-catalog",
+  "name": "Forum Catalog Framework",
+  "description": "Generic forum catalogue provider scaffold; requires an authorised source adapter.",
+  "version": "0.1.0",
+  "author": "Kristhechief",
+  "supportedTypes": ["movie", "tv"],
+  "enabled": false,
+  "contentLanguage": ["ta", "en"],
+  "formats": [],
+  "limited": true,
+  "supportsExternalPlayer": false
+}
