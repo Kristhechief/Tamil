@@ -1,0 +1,13 @@
+{
+  "id": "public-api-test",
+  "name": "Public API Connectivity Test",
+  "description": "Tests direct HTTPS and JSON connectivity from the Nuvio plugin runtime. Does not provide playable streams.",
+  "version": "1.0.0",
+  "author": "Nuvio Provider Test",
+  "supportedTypes": ["movie", "tv"],
+  "enabled": true,
+  "contentLanguage": ["en"],
+  "formats": [],
+  "limited": true,
+  "supportsExternalPlayer": false
+}
